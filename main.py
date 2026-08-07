@@ -18,6 +18,7 @@ def get_slot_machine_spin(rows, cols, symbols):
     all_symbols = []
     for symbol, symbol_count in symbols.items():
         for _ in range(symbol_count):
+            #print(symbol_count)
             all_symbols.append(symbol)
 
     columns = [[], [], []]
@@ -28,6 +29,7 @@ def get_slot_machine_spin(rows, cols, symbols):
             value = random.choice(current_symbols)
             current_symbols.remove(value)
             column.append(value)
+            print(columns)
 
         columns.append(column)
 
@@ -42,9 +44,10 @@ def print_slot_machine(columns):
                 print(column[row])
 
 def deposit():
-    while True:
+    # the function def here is responsibe for collecting the user input that gets the deposit from the user.
+    while True:  
         amount = input("What would you like to deposit? $")
-        if amount.isdigit():
+        if amount.isdigit():          # this is a predefined function which confirms if the value put in before is a digit or not.
             amount = int(amount)
             if amount > 0:
                 break
